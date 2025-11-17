@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div class="quiz-container">
+        <h2 id="questions">Question goes here !!</h2>
+        <div class="options" id="options"></div>
+        <button id="nextBtn">Next</button>
+        <div class="score" id="score"></div>
+    </div>
+    <script>
+        const quizdata=[
+            {
+                question:" which is the tallest mountain on earth ?",
+                options: ["kanchenjunga","Sagarmatha","Dhorpatan","leklu"],
+                answer : "Sagarmatha"
+
+            },
+            {
+                question:"Which is the largest country in the world ?",
+                options:["nepal","India","Russia","China"],
+                answer : "Russia"
+            },
+            {
+                question:"Which is the longest river in the world ?",
+                options:["Badhigad","Nile","Mahakali","Rapti"],
+                answer:"Nile"
+            }
+        ];
+         
+
+        const questionE1 = document.getElementById('questions');
+        const optionsE1 = document.getElementById('options');
+        const scoreE1 = document.getElementById('score');
+        const nextBtn = document.getElementById('nextBtn');
+
+
+        let currentQuestion = 0;
+        let score = 0;
+        let selected = 0;
+        
+
+        function loadQuestion(){
+            selected = false;
+            btn.style.display= "none";
+            scoreE1.textContent="";
+            const q = quizdata[currentQuestion];
+            questionE1.textContent = q.question;
+            optionsE1.innerHTML ='';
+
+            q.options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.textContent = option;
+                btn.onclick = ()=>{
+                    selectAnswer(btn,q.answer);
+                    optionsE1.appendChild(btn);
+
+                }
+
+                
+            });
+        }
+        function selectAnswer(button,correctAnswer){
+            if(selected)return;
+            selected = true;
+           const buttons = optionsE1.querySelectorAll('button');
+           buttons.forEach(btn => {
+            btn.disabled = true;
+
+           });
+           if(button.textContent==correctAnswer){
+            score++
+            btn.style.backgroundColor ="#00ff88";
+
+           }
+           else{
+             button.style.backgroundColor="#ff4c4c";
+             buttons.forEach(btn => {
+                if (btn.textContent==correctAnswer) {
+                     btn.style.backgroundColor='#00ff88';
+                }
+            });
+        }
+        nextBtn.style.display= "block";
+    };
+    nextBtn.onclick = ()=>{
+        
+
+    }
+
+                
+
+
+
+    </script>
+</body>
+</html>

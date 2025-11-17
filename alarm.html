@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Digital Clock with Alarm</title>
+  <style>
+    body {
+      background: #1e1e1e;
+      color: #00ffcc;
+      font-family: 'Courier New', Courier, monospace;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      gap: 30px;
+    }
+    .clock {
+      font-size: 60px;
+      letter-spacing: 2px;
+    }
+    .alarm-setter {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    input[type="number"] {
+      width: 70px;
+      font-size: 24px;
+      padding: 5px;
+      border-radius: 6px;
+      border: none;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 18px;
+      border: 2px solid rgb(0, 128, 0);
+      border-radius: 6px;
+      background-color: darkseagreen;
+      color: white;
+      cursor: pointer;
+      transition: background-color 0.4s ease;
+    }
+    button:hover {
+      background-color: rgb(95, 193, 95);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    #alarm-message {
+      font-size: 20px;
+      color: tomato;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="clock" id="clock">00:00:00</div>
+
+  <div class="alarm-setter">
+    <input type="number" id="alarm-hour" min="0" max="23" placeholder="HH" />
+    <input type="number" id="alarm-minute" min="0" max="59" placeholder="MM" />
+    <button id="set-alarm-btn">Set Alarm</button>
+    <button id="clear-alarm-btn" disabled>Clear Alarm</button>
+  </div>
+
+  <div id="alarm-message"></div>
+
+  <script>
+    const clock = document.getElementById('clock');
+    const alarmHourInput = document.getElementById('alarm-hour');
+    const alarmMinuteInput = document.getElementById('alarm-minute');
+    const setAlarmBtn = document.getElementById('set-alarm-btn');
+    const clearAlarmBtn = document.getElementById('clear-alarm-btn');
+    const alarmMessage = document.getElementById('alarm-message');
+
+    let alarmTime = null;  // Will store alarm in "HH:MM" format
+    let alarmTimeout = null;
+
+    function updateClock() {
+      const now = new Date();
+      const hours = String(now.getHours()).padStart(2, '0');
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+
+      clock.textContent = `${hours}:${minutes}:${seconds}`;
+
+      // Check alarm only on every second
+      if(alarmTime === `${hours}:${minutes}`) {
+        triggerAlarm();
+      }
+    }
+
+    function triggerAlarm() {
+      alarmMessage.textContent = "⏰ Alarm ringing!";
+      // Play beep sound or alert (simple alert for now)
+      alert("⏰ Alarm! Time is up!");
+      clearAlarm();
+    }
+
+    function setAlarm() {
+      let hour = alarmHourInput.value;
+      let minute = alarmMinuteInput.value;
+
+      if(hour === "" || minute === "") {
+        alert("Please enter valid hour and minute.");
+        return;
+      }
+
+      hour = String(hour).padStart(2, '0');
+      minute = String(minute).padStart(2, '0');
+
+      if(Number(hour) > 23 || Number(minute) > 59) {
+        alert("Please enter valid time within 00-23 for hour and 00-59 for minutes.");
+        return;
+      }
+
+      alarmTime = `${hour}:${minute}`;
+      alarmMessage.textContent = `Alarm set for ${alarmTime}`;
+      setAlarmBtn.disabled = true;
+      clearAlarmBtn.disabled = false;
+      alarmHourInput.disabled = true;
+      alarmMinuteInput.disabled = true;
+    }
+
+    function clearAlarm() {
+      alarmTime = null;
+      alarmMessage.textContent = "";
+      setAlarmBtn.disabled = false;
+      clearAlarmBtn.disabled = true;
+      alarmHourInput.disabled = false;
+      alarmMinuteInput.disabled = false;
+      alarmHourInput.value = "";
+      alarmMinuteInput.value = "";
+    }
+
+    setAlarmBtn.addEventListener('click', setAlarm);
+    clearAlarmBtn.addEventListener('click', clearAlarm);
+
+    updateClock();
+    setInterval(updateClock, 1000);
+  </script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+display: flex;
+justify-content: center;
+align-items: center;
+        }
+        .slider-container{
+            /* width: 2000px; */
+            /* height: 450px; */
+            width: 400px;
+            background-color: white;
+            overflow: hidden;
+            margin: auto;
+            /*transition:all 0.3s linear;*/
+        }
+        
+        .slider{
+            width: 2000px;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: transform 0.5s ease-in-out;
+            /* overflow: hidden; */
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            margin: auto;
+
+        }
+        .slider img{
+            width: 400px;
+            height: 300px;
+            flex-shrink: 0;
+           
+        }
+        .controls{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+        button{
+            padding: 8px;
+            margin-right: 6px;
+            font-size: 18px;
+            border: 2px solid rgb(0, 128, 0);
+            border-radius: 6px;
+            background-color: darkseagreen;
+            color: white;
+            /* color: rgb(0, 128, 0); */
+            text-transform: capitalize;
+            font-weight: 500;
+            width: 120px;
+            transition: all 0.4s linear;
+        }
+        button:hover{
+            background-color: rgb(95, 193, 95);
+        }
+    </style>
+</head>
+<body>
+    <div class="slider-container">
+        <div class="slider" id="slider">
+
+        </div>
+        <div class="controls">
+            <button onclick="previousImages()"> << previous </button>
+            <button onclick="nextImages()">next >></button>
+        </div>
+
+    </div>
+    <script>
+        let currentIndex = 0;
+        const images =[
+       "https://images.pexels.com/photos/32150719/pexels-photo-32150719.jpeg",
+       "https://images.pexels.com/photos/31421611/pexels-photo-31421611.jpeg",
+       "https://images.pexels.com/photos/32467745/pexels-photo-32467745.jpeg",
+       "https://images.pexels.com/photos/32406281/pexels-photo-32406281.jpeg",
+       "https://images.pexels.com/photos/29482229/pexels-photo-29482229.jpeg",
+    ];
+    const slider = document.getElementById('slider');
+    images.forEach(src => {
+        const img = document.createElement('img');
+        img.src = src;
+        slider.appendChild(img);
+    });
+    function updatePosition(){
+        const offset = -currentIndex * 400;
+        slider.style.transform = `translateX(${offset}px)`;
+    };
+
+    function previousImages(){
+        currentIndex--;
+        if(currentIndex < 0){
+            // currentIndex = images.length-1;
+            currentIndex = 0;
+        }
+        updatePosition();
+
+    };
+    function nextImages(){
+        currentIndex++;
+        if(currentIndex >=images.length){
+          
+            currentIndex = images.length-1;
+        }
+        updatePosition();
+
+    };
+
+    </script>
+</body>
+</html>

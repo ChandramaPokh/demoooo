@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+        integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #f0f0f0;
+        }
+
+        .calculator {
+            width: 280px;
+            height: 200px;
+            height: auto;
+            /* border: 2px solid black; */
+            box-shadow: 0 0 10px #ccc;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            margin: 30px;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 4px;
+            margin: 5px;
+        }
+
+        button {
+            /* width: 40; */
+            padding: 20px;
+            font-size: 18px;
+            background: #eee;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.4s linear;
+        }
+
+        button:hover {
+            background: #ccc;
+
+        }
+
+        button:active {
+            background: #bbb;
+        }
+
+        #display {
+            /* margin: 10px; */
+            padding: 6px;
+            width: 100%;
+            height: 50px;
+            /* border: none; */
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            margin-bottom: 10px;
+            text-align: right;
+            font-size: 18px;
+        }
+        .fa-solid{
+            font-size: 18px;
+            /* font-weight: normal; */
+        }
+    </style>
+</head>
+
+<body>
+    <div class="calculator">
+        <input type="text" name="input" id="display" readonly>
+        <div class="buttons">
+            <button onclick="cleardisplay('C')">C</button>
+            <button onclick="appendtodisplay('(')">(</button>
+            <button onclick="appendtodisplay(')')">)</button>
+            <button onclick="appendtodisplay('/')">/</button>
+
+
+            <button onclick="appendtodisplay('7')">7</button>
+            <button onclick="appendtodisplay('8')">8</button>
+            <button onclick="appendtodisplay('9')">9</button>
+            <button onclick="appendtodisplay('*')">x</button>
+
+
+            <button onclick="appendtodisplay('4')">4</button>
+            <button onclick="appendtodisplay('5')">5</button>
+            <button onclick="appendtodisplay('6')">6</button>
+            <button onclick="appendtodisplay('+')">+</button>
+
+
+            <button onclick="appendtodisplay('1')">1</button>
+            <button onclick="appendtodisplay('2')">2</button>
+            <button onclick="appendtodisplay('3')">3</button>
+            <button onclick="appendtodisplay('-')">-</button>
+
+
+            <button onclick="appendtodisplay('0')">0</button>
+            <button onclick="appendToDisplay('.')">.</button>
+            <button onclick="calculateResult()">=</button>
+            <button onclick="calculatesqrt()"><i class="fa-solid fa-square-root-variable"></i></button>
+
+            <!-- <button onclick="appendtodisplay('')">3</button> -->
+
+        </div>
+    </div>
+    <script>
+        function appendtodisplay(value) {
+            document.getElementById("display").value += value;
+        };
+        function cleardisplay(value) {
+            document.getElementById("display").value = ' ';
+        };
+        function calculateResult() {
+            try {
+                let result = eval(document.getElementById('display').value);
+                document.getElementById('display').value = result;
+
+            } catch (error) {
+                alert("invalid input");
+            }
+
+        };
+        function calculatesqrt(){
+            
+         const display = document.getElementById('display');
+          const value = parseFloat(display.value);
+          if( value>=0 ){
+            display.value= Math.sqrt(value);
+          }
+
+else{
+    alert("cannot take sqaure root of negative numbers!!");
+}
+
+        };
+    </script>
+</body>
+
+</html>

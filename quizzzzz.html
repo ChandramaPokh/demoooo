@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* font-size: ; */
+        }
+    </style>
+</head>
+<body>
+    <div class="quiz-container">
+        <h1 id="questions">Question goes here!! </h1>
+        <div class="options" id="options"></div>
+        <button id="nextbtn">Next</button>
+        <div id="score"></div>
+    </div>
+    <script>
+        const quizdata =[
+            {
+                questions : "what is capital of Nepal ?",
+                options : ["Pokhara","Butwal","Kathmandu","Dharan"],
+                answer :"Kathmandu"
+            },
+            {
+                questions : "what is the national animal of Nepal ?",
+                options : ["Cat","Cow","Owl","Tiger"],
+                answer :"Cow"
+            },
+            {
+                questions : "which is the tallest mounatin of Nepal ?",
+                options : ["Makalu","kanchanjunga","Sagarmatha","Dhaulagiri"],
+                answer :"Sagarmatha"
+            },
+            {
+                questions : "which is the cold desert of Nepal ?",
+                options : ["Mustang","Butwal","Kathmandu","Dolpa"],
+                answer :"Mustang"
+            },
+            {
+                questions : "which is national bird of Nepal ?",
+                options : ["Crow","peacock","Danphe","Parrot"],
+                answer :"Crow"
+            },
+
+        ];
+
+        let questionE1 = document.getElementById('questions');
+        let optionsE1 = document.getElementById('options');
+        let nextBtn = document.getElementById('nextbtn');
+        let scoreE1 = document.getElementById('score');
+
+
+
+
+        let currentQuestion = 0;
+        let Score = 0;
+        let selected = false;
+
+
+        function loadQuestion(){
+            selected = false;
+            nextBtn.style.display= 'none';
+            scoreE1.textContent = "";
+            // its better to store quizdata[currentQuestion] in a variable q 
+            questionE1.textContent = quizdata[currentQuestion].questions;
+            optionsE1.innerHTML='';
+
+
+            quizdata[currentQuestion].options.forEach(option => {
+                const btn = document.createElement('button');
+                btn.textContent =option;
+                btn.onclick=()=>selectAnswer(btn,quizdata[currentQuestion].answer);
+                optionsE1.appendChild(btn);
+            });
+        }
+
+        function selectAnswer(button,correctAnswer){
+            if(selected) return;
+            selected = true;
+            const buttons = optionsE1.querySelectorAll("button");
+            buttons.forEach(btn => {
+                btn.disabled = true;
+            });
+            if(button.textContent==correctAnswer){
+                button.style.backgroundColor = "#00ff88";
+                Score++;
+
+            }
+            else{
+                button.style.backgroundColor="#ff4c4c"
+                buttons.forEach(btn => {
+                    if (btn.textContent == correctAnswer) {
+                        btn.style.backgroundColor='#00ff88';
+                        
+                    }
+                    
+                });
+                
+                
+            }
+                nextBtn.style.display = 'block';
+        
+
+            nextBtn.onclick = ()=>{
+            currentQuestion++;
+            if(currentQuestion<quizdata.length){
+                loadQuestion();
+            }
+            else{
+                showScore();
+            }
+
+            };
+        };
+        function showScore(){
+            questionE1.textContent = "Quiz Completed";
+            optionsE1.innerHTML='';
+            nextBtn.style.display = 'none';
+            scoreE1.innerHTML ='<strong>Your Score:<strong>${Score}/${quizdata.length}';
+        }
+        loadQuestion();
+
+                
+
+
+                
+
+    </script>
+</body>
+</html>

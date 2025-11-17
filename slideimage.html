@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Image Slider</title>
+  <!-- <link rel="stylesheet" href="style.css"> -->
+   <style>
+    body {
+  font-family: sans-serif;
+  text-align: center;
+  background: #f0f0f0;
+  padding-top: 50px;
+}
+
+.slider-container {
+  width: 400px;
+  height: 250px;
+  margin: auto;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+.slider {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+  width: 1600px; /* 400px x 4 images */
+}
+
+.slider img {
+  width: 400px;
+  height: 250px;
+  flex-shrink: 0;
+}
+
+.controls {
+  margin-top: 20px;
+}
+
+button {
+  padding: 10px 20px;
+  font-size: 16px;
+  margin: 0 10px;
+  cursor: pointer;
+}
+
+   </style>
+</head>
+<body>
+
+  <div class="slider-container">
+    <div class="slider" id="slider">
+      <!-- Images will be inserted here dynamically -->
+    </div>
+  </div>
+
+  <div class="controls">
+    <button onclick="prevImage()">⏪ Previous</button>
+    <button onclick="nextImage()">Next ⏩</button>
+  </div>
+
+  <!-- <script src="script.js"></script> -->
+   <script>
+    const images = [
+  "https://picsum.photos/id/1015/400/250",
+  "https://picsum.photos/id/1025/400/250",
+  "https://picsum.photos/id/1043/400/250",
+  "https://picsum.photos/id/1059/400/250"
+];
+
+let currentIndex = 0;
+const slider = document.getElementById("slider");
+
+// Add all images to the slider
+images.forEach(src => {
+  const img = document.createElement("img");
+  img.src = src;
+  slider.appendChild(img);
+});
+
+function updateSlidePosition() {
+  const offset = -currentIndex * 400; // 400px is the width of each image
+  slider.style.transform = `translateX(${offset}px)`;
+}
+
+function nextImage() {
+  currentIndex = (currentIndex + 1) % images.length;
+  updateSlidePosition();
+}
+
+function prevImage() {
+  currentIndex = (currentIndex - 1 + images.length) % images.length;
+  updateSlidePosition();
+}
+
+updateSlidePosition(); // Show the first image on load
+
+   </script>
+</body>
+</html>

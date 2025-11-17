@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            /* display: flex; */
+            justify-content: center;
+            align-items: center;
+        }
+        .container{
+            width: 400px;
+            /* margin: 100px; */
+        }
+        #taskinput{
+            width: 200px;
+            padding: 10px;
+            border-radius: 6px;
+            border: none;
+            border: 2px solid rgb(175, 167, 167);
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            font-size: 18px;
+        }
+        button{
+            padding: 8px;
+            width: 80px;
+            font-size: 18px;
+            border: 2px solid rgb(175, 167, 167);
+            /* border: none; */
+            border-radius: 6px;
+            box-shadow: rgba(0, 0, 0, 0.24) 0px 3px 8px;
+            background-color: white;
+            transition:all 0.3s linear ;
+        }
+        button:hover{
+            color: white;
+            background-color: rgb(175, 167, 167);
+        }
+        ul li{
+            font-size: 18px;
+        }
+
+    </style>
+</head>
+<body>
+    <h1>This is a to-do list app </h1> <br>
+    <div class="container">
+        <input type="text" id="taskinput" placeholder="Enter a task">
+        <button onclick="addtasks()">Add</button>
+
+        <ul id="tasklist"></ul>
+    </div>
+
+<script>
+    function addtasks(){
+        const input = document.getElementById("taskinput");
+        const task = input.value;
+        if(task===" "){
+            return;
+        }
+         const li = document.createElement('li');
+         li.textContent = task;
+         document.getElementById('tasklist').appendChild(li);
+
+         const deltbtn = document.createElement('button');
+         deltbtn.textContent = "X";
+         deltbtn.style.marginLeft ="10px";
+        //  deltbtn.style.color="red";
+         deltbtn.onclick =  function() {
+            li.remove();
+         }
+         li.appendChild(deltbtn);
+
+         input.value=" ";
+    }
+</script>
+</body>
+</html>

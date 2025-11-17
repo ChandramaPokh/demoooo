@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body {
+  font-family: sans-serif;
+  text-align: center;
+  background: #f0f0f0;
+  padding-top: 50px;
+}
+
+        .slider img{
+            width: 400px;
+            height: 400px;
+            flex-shrink: 0;
+        }
+        .slider{
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+            width: 1600px;
+        }
+        .slider-container{
+            width: 400px;
+            height: 500px;
+            margin: auto;
+            /* overflow: hidden; */
+            margin: auto;
+  overflow: hidden;
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.2);
+
+        }
+        .controls{
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        button{
+            margin-top: 20px;
+            width: 110px;
+            padding: 10px;
+            border: 1.5px solid #5E936C;
+            font-size: 15px;
+            font-weight: 600;
+            text-transform: capitalize;
+            border-radius: 6px;
+            background-color: #E8FFD7;
+            color: #3E5F44;
+            /* gap: 5px; */
+            margin-left: 4px;
+            cursor: pointer;
+            transition: all 0.4s linear;
+        }
+        button:hover{
+            background-color: #dff7ce;
+            border-color: #1c3020;
+        }
+    </style>
+</head>
+<body>
+    <div class="slider-container">
+        <div class="slider" id="slider">
+            <!-- images are going to be appended here -->
+
+        </div>
+        <div class="controls">
+            <button onclick="previmages()"><< previous </button>
+            <button onclick="nextimages()">next >> </button>
+
+        </div>
+    </div>
+    <script>
+        const images=["https://images.pexels.com/photos/33023001/pexels-photo-33023001.jpeg",
+            "https://images.pexels.com/photos/16878551/pexels-photo-16878551.jpeg",
+            "https://images.pexels.com/photos/32406281/pexels-photo-32406281.jpeg",
+            "https://images.pexels.com/photos/32710739/pexels-photo-32710739.jpeg",
+            "https://images.pexels.com/photos/18349112/pexels-photo-18349112.jpeg",
+            "https://images.pexels.com/photos/32150719/pexels-photo-32150719.jpeg",
+            "https://images.pexels.com/photos/28845727/pexels-photo-28845727.jpeg"
+        ];
+        let currentIndex = 0;
+        const slider = document.getElementById('slider');
+
+        images.forEach(src => {
+            const img =document.createElement('img');
+            img.src = src;
+            slider.appendChild(img);
+            
+        });
+
+function updateSlidePosition(){
+
+const offset = -currentIndex * 400;
+slider.style.transform= `translateX(${offset}px)`;
+
+};
+// in the above function -currentindex * 400 garna le left tir jancha k image by 400px 
+
+function previmages(){
+currentIndex--;
+if (currentIndex < 0) {
+    currentIndex = images.length-1;
+    return;
+    
+}
+updateSlidePosition();
+};
+function nextimages(){
+    currentIndex++;
+    if (currentIndex >= images.length) {
+        currentIndex = 0;
+        return;
+    }
+    updateSlidePosition();
+}
+
+    </script>
+</body>
+</html>
